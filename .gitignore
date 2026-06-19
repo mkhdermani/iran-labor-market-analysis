@@ -1,0 +1,22 @@
+# --- R ---
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# --- Rendered output ---
+*.html
+*_files/
+*_cache/
+
+# --- Raw survey micro-data (not redistributed) ---
+*.mdb
+*.accdb
+*.laccdb
+data/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

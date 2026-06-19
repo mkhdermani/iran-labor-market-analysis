@@ -1,0 +1,1015 @@
+---
+title: "Iran Labor Market Analysis (1384–1402 / 2005–2023)"
+author: "Mohsen Khalili"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    theme: readable
+    highlight: kate
+    toc: true
+    toc_depth: 4
+    toc_float: true
+    df_print: paged
+    code_folding: hide
+    css: styles.css
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+# All figures are written to figures/ ; create it on first knit.
+if (!dir.exists("figures")) dir.create("figures")
+```
+
+```{r}
+library(RODBC)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(stringr)
+library(gridExtra)
+```
+
+```{r}
+LFS_1384 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1384.mdb")
+LFS_1385 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1385.mdb")
+LFS_1386 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1386.mdb")
+LFS_1387 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1387.mdb")
+LFS_1388 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1388.mdb")
+LFS_1389 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1389.mdb")
+LFS_1390 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1390.mdb")
+LFS_1391 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1391.mdb")
+LFS_1392 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1392.mdb")
+LFS_1394 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1394.mdb")
+LFS_1395 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1395.mdb")
+LFS_1396 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1396.mdb")
+LFS_1397 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1397.mdb")
+LFS_1398 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1398.mdb")
+LFS_1399 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1399.mdb")
+LFS_1400 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1400.mdb")
+LFS_1401 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1401.mdb")
+LFS_1402 <- odbcDriverConnect("Driver={Microsoft Access Driver (*.mdb, *.accdb)};DBQ=D:/TEIAS 1/Metrics2/HW_1/Data/LFS_RawData1402.mdb")
+```
+
+```{r}
+# Get data, data <- as_tibble(sqlFetch (db , "Table or Query Name", rownames=TRUE))
+LFS_1384 <- as_tibble(sqlFetch(LFS_1384, "LFS_RawData", rownames=TRUE))
+LFS_1385 <- as_tibble(sqlFetch(LFS_1385, "LFS_RawData", rownames=TRUE))
+LFS_1386 <- as_tibble(sqlFetch(LFS_1386, "LFS_RawData", rownames=TRUE))
+LFS_1387 <- as_tibble(sqlFetch(LFS_1387, "LFS_RawData", rownames=TRUE))
+LFS_1388 <- as_tibble(sqlFetch(LFS_1388, "LFS_RawData", rownames=TRUE))
+LFS_1389 <- as_tibble(sqlFetch(LFS_1389, "LFS_RawData", rownames=TRUE))
+LFS_1390 <- as_tibble(sqlFetch(LFS_1390, "LFS_RawData", rownames=TRUE))
+LFS_1391 <- as_tibble(sqlFetch(LFS_1391, "LFS_RawData", rownames=TRUE))
+LFS_1392 <- as_tibble(sqlFetch(LFS_1392, "LFS_RawData", rownames=TRUE))
+LFS_1394 <- as_tibble(sqlFetch(LFS_1394, "LFS_RawData", rownames=TRUE))
+LFS_1395 <- as_tibble(sqlFetch(LFS_1395, "LFS_RawData", rownames=TRUE))
+LFS_1396 <- as_tibble(sqlFetch(LFS_1396, "LFS_RawData1396", rownames=TRUE))
+LFS_1397 <- as_tibble(sqlFetch(LFS_1397, "LFS_RawData1397", rownames=TRUE))
+LFS_1398 <- as_tibble(sqlFetch(LFS_1398, "LFS_RawData", rownames=TRUE))
+LFS_1399 <- as_tibble(sqlFetch(LFS_1399, "LFS_RawData", rownames=TRUE))
+LFS_1400 <- as_tibble(sqlFetch(LFS_1400, "LFS_RawData", rownames=TRUE))
+LFS_1401 <- as_tibble(sqlFetch(LFS_1401, "LFS_RawData", rownames=TRUE))
+LFS_1402 <- as_tibble(sqlFetch(LFS_1402, "LFS_RawData", rownames=TRUE))
+
+```
+
+```{r}
+LFS_1384$pkey <- str_pad(LFS_1384$pkey, width = 10, side = "left", pad = "0")
+LFS_1385$pkey <- str_pad(LFS_1385$pkey, width = 10, side = "left", pad = "0")
+LFS_1386$pkey <- str_pad(LFS_1386$pkey, width = 10, side = "left", pad = "0")
+LFS_1387$pkey <- str_pad(LFS_1387$pkey, width = 10, side = "left", pad = "0")
+LFS_1388$pkey <- str_pad(LFS_1388$pkey, width = 10, side = "left", pad = "0")
+LFS_1389$pkey <- str_pad(LFS_1389$pkey, width = 10, side = "left", pad = "0")
+LFS_1390$pkey <- str_pad(LFS_1390$pkey, width = 10, side = "left", pad = "0")
+LFS_1391$pkey <- str_pad(LFS_1391$pkey, width = 10, side = "left", pad = "0")
+LFS_1392$pkey <- str_pad(LFS_1392$pkey, width = 10, side = "left", pad = "0")
+LFS_1394$pkey <- str_pad(LFS_1394$pkey, width = 10, side = "left", pad = "0")
+LFS_1395$pkey <- str_pad(LFS_1395$pkey, width = 10, side = "left", pad = "0")
+LFS_1396$pkey <- str_pad(LFS_1396$pkey, width = 10, side = "left", pad = "0")
+LFS_1397$pkey <- str_pad(LFS_1397$pkey, width = 10, side = "left", pad = "0")
+LFS_1398$pkey <- str_pad(LFS_1398$pkey, width = 10, side = "left", pad = "0")
+LFS_1399$pkey <- str_pad(LFS_1399$pkey, width = 10, side = "left", pad = "0")
+LFS_1400$pkey <- str_pad(LFS_1400$pkey, width = 10, side = "left", pad = "0")
+LFS_1401$pkey <- str_pad(LFS_1401$pkey, width = 10, side = "left", pad = "0")
+LFS_1402$pkey <- str_pad(LFS_1402$pkey, width = 10, side = "left", pad = "0")
+
+```
+
+```{r}
+LFS_1384$state_id <- substr(LFS_1384$pkey,3,4)
+LFS_1385$state_id <- substr(LFS_1385$pkey,3,4)
+LFS_1386$state_id <- substr(LFS_1386$pkey,3,4)
+LFS_1387$state_id <- substr(LFS_1387$pkey,3,4)
+LFS_1388$state_id <- substr(LFS_1388$pkey,3,4)
+LFS_1389$state_id <- substr(LFS_1389$pkey,3,4)
+LFS_1390$state_id <- substr(LFS_1390$pkey,3,4)
+LFS_1391$state_id <- substr(LFS_1391$pkey,3,4)
+LFS_1392$state_id <- substr(LFS_1392$pkey,3,4)
+LFS_1394$state_id <- substr(LFS_1394$pkey,3,4)
+LFS_1395$state_id <- substr(LFS_1395$pkey,3,4)
+LFS_1396$state_id <- substr(LFS_1396$pkey,3,4)
+LFS_1397$state_id <- substr(LFS_1397$pkey,3,4)
+LFS_1398$state_id <- substr(LFS_1398$pkey,3,4)
+LFS_1399$state_id <- substr(LFS_1399$pkey,3,4)
+LFS_1400$state_id <- substr(LFS_1400$pkey,3,4)
+LFS_1401$state_id <- substr(LFS_1401$pkey,3,4)
+LFS_1402$state_id <- substr(LFS_1402$pkey,3,4)
+```
+
+```{r}
+LFS_1384 <- LFS_1384 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1385 <- LFS_1385 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1386 <- LFS_1386 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1387 <- LFS_1387 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1388 <- LFS_1388 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1389 <- LFS_1389 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1390 <- LFS_1390 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1391 <- LFS_1391 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1392 <- LFS_1392 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1394 <- LFS_1394 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1395 <- LFS_1395 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1396 <- LFS_1396 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1397 <- LFS_1397 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1398 <- LFS_1398 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1399 <- LFS_1399 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1400 <- LFS_1400 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1401 <- LFS_1401 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+
+LFS_1402 <- LFS_1402 %>%
+  rename(age = F2_D07, gender = F2_D04, Education = F2_D17)
+```
+
+```{r}
+# Rename columns for 1384:1389
+for (year in 1384:1396) {
+  dataset_name <- paste0("LFS_", year)
+  if (exists(dataset_name) && "IW10_Yearly" %in% colnames(get(dataset_name))) {
+    assign(dataset_name, get(dataset_name) %>% rename(IW_Yearly = IW10_Yearly))
+  }
+}
+
+
+datasets <- ls(pattern = "LFS_")  # List all datasets starting with "LFS_"
+
+# Function to check if 'age' exists in a dataset
+check_age_column <- function(dataset) {
+  data <- get(dataset, envir = .GlobalEnv)  # Get the dataset
+  return("age" %in% colnames(data))  # Check if 'age' is in the column names
+}
+
+# Apply the function to all datasets
+age_presence <- sapply(datasets, check_age_column)
+
+# Show results
+print(age_presence)
+
+```
+
+```{r}
+years <- c(1384:1392, 1394:1402)
+
+calculate_person_all_years <- function(data, year) {
+  person_all_years <- data %>%
+    mutate(age = as.numeric(age)) %>%
+    filter(age >= 15) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year, level = "National", state_id = "National")
+  
+  return(person_all_years)
+}
+
+person_all_years <- lapply(years, function(year) {
+  calculate_person_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+rates_all_years <- function(data, year) {
+  rates_all_years <- data %>%
+        mutate(age = as.numeric(age)) %>%
+    filter(age >= 15) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+
+      
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year, level = "National", state_id = "National")
+}
+
+rates_all_years <- lapply(years, function(year) {
+  rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_rates_all_years <- bind_rows(rates_all_years)
+
+combined_rates_all_years$year <- factor(combined_rates_all_years$year)
+
+combined_person_all_years <- bind_rows(person_all_years)
+
+combined_person_all_years$year <- factor(combined_person_all_years$year)
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_rates_all_years <- combined_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+IranLaborMarketRates <- ggplot(combined_long_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Iran Labor Market",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/IranLaborMarketRates.png", plot = IranLaborMarketRates, width = 10, height = 6, units = "in", dpi = 300)
+```
+
+```{r}
+# Reshape data correctly
+combined_long_person_all_years <- combined_person_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value") %>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+IranLaborMarket <- ggplot(combined_long_person_all_years, aes(x = year, y = Value, color = Category, group = Category)) +
+  geom_line() +
+  geom_point() +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market",
+       x = "Year", y = "Persons", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+ggsave("figures/IranLaborMarket.png", plot = IranLaborMarket , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+```{r}
+calculate_Gender_all_years <- function(data, year) {
+  Gender_all_years <- data %>%
+    group_by(gender) %>%
+    filter(age >= 15) %>%
+    summarise(
+      
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      
+      Unemployed =  sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      
+
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+Gender_all_years <- lapply(years, function(year) {
+  calculate_Gender_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+Gender_rates_all_years <- function(data, year) {
+  Gender_rates_all_years <- data %>%
+    group_by(gender) %>%
+    filter(age >= 15) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+
+      
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+Gender_rates_all_years <- lapply(years, function(year) {
+  Gender_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_Gender_rates_all_years <- bind_rows(Gender_rates_all_years)%>%
+  mutate(
+    year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  # Replace 1 → Male, 2 → Female
+  )
+
+combined_Gender_all_years <- bind_rows(Gender_all_years)%>%
+  mutate(
+    year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  # Replace 1 → Male, 2 → Female
+  )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_Gender_rates_all_years <- combined_Gender_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+workingAgeGenderPercent <- ggplot(combined_long_Gender_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+ggsave("figures/workingAgeGenderPercent.png", plot = workingAgeGenderPercent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+```{r}
+# Reshape the data to long format
+combined_long_Gender_person_all_years <- combined_Gender_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+workingAgeGender <-  ggplot(combined_long_Gender_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+ggsave("figures/workingAgeGender.png", plot = workingAgeGender , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+#######
+```{r}
+calculate_High_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(7, 8, 53, 61)) %>%  # Correct filter placement
+    group_by(gender) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+High_Education_all_years <- lapply(years, function(year) {
+  calculate_High_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_High_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(7, 8, 53, 61)) %>%  # Corrected filter
+    group_by(gender) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+High_Education_rates_all_years <- lapply(years, function(year) {
+  calculate_High_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_High_Education_rates_all_years <- bind_rows(High_Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )  # Ensure it's numeric
+
+combined_High_Education_all_years <- bind_rows(High_Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_High_Education_rates_all_years <- combined_High_Education_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+with_Master_PhD_percent <-  ggplot(combined_long_High_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market with Master/PhD",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/with_Master_PhD_percent.png", plot = with_Master_PhD_percent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_High_Education_person_all_years <- combined_High_Education_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+with_Master_PhD <-  ggplot(combined_long_High_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market with Master/PhD",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/with_Master_PhD.png", plot = with_Master_PhD , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+######
+
+```{r}
+calculate_Low_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(1, 2, 3, 4, 5, 6, 11, 21, 31, 41, 51, 52)) %>%  # Correct filter placement
+    group_by(gender) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+Low_Education_all_years <- lapply(years, function(year) {
+  calculate_Low_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_Low_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(1, 2, 3, 4, 5, 6, 11, 21, 31, 41, 51, 52)) %>%  # Corrected filter
+    group_by(gender) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+Low_Education_rates_all_years <- lapply(years, function(year) {
+  calculate_Low_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_Low_Education_rates_all_years <- bind_rows(Low_Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )  # Ensure it's numeric
+
+combined_Low_Education_all_years <- bind_rows(Low_Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  
+         )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_Low_Education_rates_all_years <- combined_Low_Education_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+No_Master_PhD_percent <-  ggplot(combined_long_Low_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market No Master/PhD",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/No_Master_PhD_percent.png", plot = No_Master_PhD_percent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_Low_Education_person_all_years <- combined_Low_Education_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+No_Master_PhD <-  ggplot(combined_long_Low_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market No Master/PhD",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/No_Master_PhD.png", plot = No_Master_PhD , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+
+
+#######
+```{r}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+calculate_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15) %>%  # Correct filter placement
+    group_by(Education = ifelse(Education %in% c(7, 8, 53, 61), 1, 0)) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+Education_all_years <- lapply(years, function(year) {
+  calculate_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15) %>%  # Corrected filter
+    group_by(Education = ifelse(Education %in% c(7, 8, 53, 61), 1, 0)) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+Education_rates_all_years <- lapply(years, function(year) {
+  calculate_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_Education_rates_all_years <- bind_rows(Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+         Education = ifelse(Education == 1, "With Master/PhD", "No Master/PhD"))  # Ensure it's numeric
+
+combined_Education_all_years <- bind_rows(Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+         Education = ifelse(Education == 1, "With Master/PhD", "No Master/PhD"))
+```
+
+```{r}
+# Reshape the data to long format
+combined_long_Education_rates_all_years <- combined_Education_rates_all_years %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value") %>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+by_Master_PhD_percent <- ggplot(combined_long_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~Education) + 
+  labs(title = "Iran Labor Market by Master/PhD",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/by_Master_PhD_percent.png", plot = by_Master_PhD_percent, width = 10, height = 6, units = "in", dpi = 300)
+```
+
+```{r}
+
+# Reshape the data to long format
+combined_long_Education_person_all_years <- combined_Education_all_years %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value") %>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+by_Master_PhD <- ggplot(combined_long_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~Education) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market by Master/PhD",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/by_Master_PhD.png", plot = by_Master_PhD, width = 10, height = 6, units = "in", dpi = 300)
+```
+
+
+#######
+```{r}
+calculate_bachelor_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(6, 52)) %>%  # Correct filter placement
+    group_by(gender) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+bachelor_Education_all_years <- lapply(years, function(year) {
+  calculate_bachelor_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_bachelor_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(6, 52)) %>%  # Corrected filter
+    group_by(gender) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+bachelor_Education_rates_all_years <- lapply(years, function(year) {
+  calculate_bachelor_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_bachelor_Education_rates_all_years <- bind_rows(bachelor_Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )  # Ensure it's numeric
+
+combined_bachelor_Education_all_years <- bind_rows(bachelor_Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_bachelor_Education_rates_all_years <- combined_bachelor_Education_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+bachelor_percent <-  ggplot(combined_long_bachelor_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market with Master/PhD",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/bachelor_percent.png", plot = bachelor_percent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_bachelor_Education_person_all_years <- combined_bachelor_Education_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+bachelor <-  ggplot(combined_long_bachelor_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market with Master/PhD",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/bachelor.png", plot = bachelor , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+
+
+#######
+```{r}
+calculate_diplom_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(4, 41, 5, 51)) %>%  # Correct filter placement
+    group_by(gender) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+diplom_Education_all_years <- lapply(years, function(year) {
+  calculate_diplom_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_diplom_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(4, 41, 5, 51)) %>%  # Corrected filter
+    group_by(gender) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+diplom_Education_rates_all_years <- lapply(years, function(year) {
+  calculate_diplom_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_diplom_Education_rates_all_years <- bind_rows(diplom_Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )  # Ensure it's numeric
+
+combined_diplom_Education_all_years <- bind_rows(diplom_Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_diplom_Education_rates_all_years <- combined_diplom_Education_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+diplom_percent <-  ggplot(combined_long_diplom_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market Diplom and Fogh Diplom",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/diplom_percent.png", plot = diplom_percent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_diplom_Education_person_all_years <- combined_diplom_Education_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+diplom <-  ggplot(combined_long_diplom_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market Diplom and Fogh Diplom",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/diplom.png", plot = diplom , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+######
+
+
+
+
+
+
+#######
+```{r}
+calculate_under_diplom_Education_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(1, 2, 3, 11, 21, 31)) %>%  # Correct filter placement
+    group_by(gender) %>%
+    summarise(
+      Working_age_population = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)),
+      Active_workers = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)),
+      Employed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)), 
+      Unemployed = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)), 
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+under_diplom_Education_all_years <- lapply(years, function(year) {
+  calculate_under_diplom_Education_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+calculate_under_diplom_Education_rates_all_years <- function(data, year) {
+  data %>%
+    filter(age >= 15, Education %in% c(1, 2, 3, 11, 21, 31)) %>%  # Corrected filter
+    group_by(gender) %>%
+    summarise(
+      Participation_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2), 1, 0)) / 
+                           sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Employed_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(1), 1, 0)) / 
+                      sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      
+      Unemployment_rate = sum(IW_Yearly * ifelse(ActivityStatus %in% c(2), 1, 0)) / 
+                          sum(IW_Yearly * ifelse(ActivityStatus %in% c(1, 2, 3), 1, 0)) * 100,
+      .groups = 'drop'
+    ) %>%
+    mutate(year = year)
+}
+
+under_diplom_Education_rates_all_years <- lapply(years, function(year) {
+  calculate_under_diplom_Education_rates_all_years(get(paste0("LFS_", year)), year)
+}) 
+
+combined_under_diplom_Education_rates_all_years <- bind_rows(under_diplom_Education_rates_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )  # Ensure it's numeric
+
+combined_under_diplom_Education_all_years <- bind_rows(under_diplom_Education_all_years) %>%
+  mutate(year = as.numeric(as.character(year)),
+    gender = ifelse(gender == 1, "Male", "Female")  )
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_under_diplom_Education_rates_all_years <- combined_under_diplom_Education_rates_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Participation_rate, Employed_rate, Unemployment_rate), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+under_diplom_percent <-  ggplot(combined_long_under_diplom_Education_rates_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  labs(title = "Iran Labor Market Under Diplom",
+       x = "Year", y = "Percentage", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/under_diplom_percent.png", plot = under_diplom_percent , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+```{r}
+# Reshape the data to long format
+combined_long_under_diplom_Education_person_all_years <- combined_under_diplom_Education_all_years %>%
+  mutate(year = as.numeric(as.character(year))) %>%
+  pivot_longer(cols = c(Working_age_population, Active_workers, Employed, Unemployed), 
+               names_to = "Category", 
+               values_to = "Value")%>%
+  arrange(Category, year)  # Ensure data is sorted properly
+
+# Plot
+under_diplom <-  ggplot(combined_long_under_diplom_Education_person_all_years, aes(x = year, y = Value, color = Category)) +
+  geom_line() +
+  geom_point() +
+    facet_wrap(~gender) + 
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "Iran Labor Market Under Diplom",
+       x = "Year", y = "Person", color = "Category") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+ggsave("figures/under_diplom.png", plot = under_diplom , width = 10, height = 6, units = "in", dpi = 300)
+
+```
+
+
+######
