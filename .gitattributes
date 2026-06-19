@@ -1,0 +1,10 @@
+# Normalize line endings across platforms
+* text=auto eol=lf
+
+# Treat images as binary
+*.png binary
+
+# R sources
+*.R    text eol=lf
+*.Rmd  text eol=lf
+*.Rproj text eol=lf
