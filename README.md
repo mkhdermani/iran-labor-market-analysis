@@ -145,7 +145,7 @@ floating table of contents and folded code.
 
 ## Author
 
-**Mohsen Khalili**
+**Mohsen Khalili Dermani**
 
 ## License
 

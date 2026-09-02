@@ -1,6 +1,6 @@
 ---
 title: "Iran Labor Market Analysis (1384–1402 / 2005–2023)"
-author: "Mohsen Khalili"
+author: "Mohsen Khalili Dermani"
 date: "`r Sys.Date()`"
 output:
   html_document:
